@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elishe Luxe - Premium Handbags & Accessories</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section h1 {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-section p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cart-icon {
+            font-size: 1.8rem;
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        /* Grid Layout using CSS Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .product-card.featured {
+            border: 2px solid #ffd700;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Hover Effects */
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: #667eea;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        /* Badges */
+        .featured-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #ff4757 0%, #ff6348 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Product Overlay */
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(102, 126, 234, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+        }
+
+        .product-overlay.visible {
+            opacity: 1;
+        }
+
+        .quick-view-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-view-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 0.75rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: #667eea;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #718096;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        /* Product Details */
+        .product-details {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .detail-label {
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        /* Stock Status */
+        .stock-status {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+
+        .stock-status.stock-in {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .stock-status.stock-low {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .stock-status.stock-out {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* Rating */
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.9rem;
+        }
+
+        .reviews-count {
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        /* Product Footer */
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+            gap: 1rem;
+        }
+
+        .price-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .product-price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #667eea;
+            line-height: 1;
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: #a0aec0;
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            white-space: nowrap;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .add-to-cart-btn:active {
+            transform: translateY(0);
+        }
+
+        .add-to-cart-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .add-to-cart-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cart-icon-btn {
+            font-size: 1.1rem;
+        }
+
+        /* Warranty Info */
+        .warranty-info {
+            font-size: 0.8rem;
+            color: #48bb78;
+            font-weight: 500;
+            text-align: center;
+            padding: 0.5rem;
+            background: #f0fff4;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-links span {
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links span:hover {
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .logo-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-to-cart-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .price-section {
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-image-container {
+                height: 240px;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>👜 Luxury Bags Collection</h1>
+                    <p>Premium Handbags & Accessories</p>
+                </div>
+                <div class="cart-icon">
+                    <span class="cart-badge" id="cartBadge">0</span>
+                    🛒
+                </div>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="section-header">
+                <h2>Premium Bag Collection</h2>
+                <p class="section-subtitle">Handcrafted elegance for every occasion</p>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>© 2024 Luxury Bags Collection. Built with HTML, CSS & JavaScript</p>
+            <p class="footer-links">
+                <span>📞 Contact Us</span> | 
+                <span>🚚 Free Shipping on Orders $200+</span> | 
+                <span>↩️ 30-Day Returns</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Products data
+        const products = [
+            {
+                id: 1,
+                name: 'Professional Laptop Bag',
+                price: 299.99,
+                originalPrice: 399.99,
+                image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop',
+                description: 'Premium laptop bag with padded compartment, multiple pockets, and ergonomic design perfect for professionals',
+                category: 'Laptop Bags',
+                rating: 4.9,
+                reviews: 456,
+                featured: true,
+                deliveryDays: 3,
+                stock: 'In Stock',
+                material: 'Nylon & Leather',
+                size: 'Large (16" x 12" x 6")',
+                color: 'Black',
+                warranty: '2 Years'
+            },
+            {
+                id: 2,
+                name: 'Stylish Sling Bag',
+                price: 189.99,
+                originalPrice: null,
+                image: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&h=500&fit=crop&auto=format',
+                description: 'Modern sling bag with adjustable strap, perfect for hands-free convenience and everyday essentials',
+                category: 'Sling Bags',
+                rating: 4.8,
+                reviews: 623,
+                featured: true,
+                deliveryDays: 2,
+                stock: 'In Stock',
+                material: 'Polyester & Leather',
+                size: 'Medium (12" x 9" x 4")',
+                color: 'Navy Blue',
+                warranty: '1 Year'
+            },
+            {
+                id: 3,
+                name: 'Premium Traveller Bag',
+                price: 249.99,
+                originalPrice: 329.99,
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop',
+                description: 'Spacious traveller bag with multiple compartments, perfect for weekend trips and travel adventures',
+                category: 'Travel Bags',
+                rating: 4.7,
+                reviews: 389,
+                featured: false,
+                deliveryDays: 4,
+                stock: 'In Stock',
+                material: 'Durable Canvas',
+                size: 'Large (18" x 14" x 8")',
+                color: 'Gray',
+                warranty: '2 Years'
+            },
+            {
+                id: 4,
+                name: 'Classic Tote Bag',
+                price: 129.99,
+                originalPrice: null,
+                image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500&h=500&fit=crop',
+                description: 'Elegant tote bag with spacious interior, perfect for shopping, work, or casual outings',
+                category: 'Tote Bags',
+                rating: 4.6,
+                reviews: 267,
+                featured: false,
+                deliveryDays: 2,
+                stock: 'Low Stock',
+                material: 'Genuine Leather',
+                size: 'Large (15" x 13" x 6")',
+                color: 'Brown',
+                warranty: '1 Year'
+            },
+            {
+                id: 5,
+                name: 'Modern Trolley Bag',
+                price: 179.99,
+                originalPrice: 229.99,
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop',
+                description: 'Durable trolley bag with smooth-rolling wheels, telescopic handle, and spacious interior for long journeys',
+                category: 'Trolley Bags',
+                rating: 4.8,
+                reviews: 512,
+                featured: true,
+                deliveryDays: 5,
+                stock: 'In Stock',
+                material: 'Hard Shell ABS',
+                size: 'Large (22" x 14" x 9")',
+                color: 'Silver',
+                warranty: '2 Years'
+            },
+            {
+                id: 6,
+                name: 'Classic Regular Bag',
+                price: 159.99,
+                originalPrice: null,
+                image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=500&h=500&fit=crop',
+                description: 'Versatile regular bag with timeless design, perfect for daily use and various occasions',
+                category: 'Regular Bags',
+                rating: 4.7,
+                reviews: 334,
+                featured: false,
+                deliveryDays: 3,
+                stock: 'In Stock',
+                material: 'Leather & Canvas',
+                size: 'Medium (14" x 10" x 5")',
+                color: 'Beige',
+                warranty: '1 Year'
+            }
+        ];
+
+        // Helper functions
+        function getDeliveryDate(days) {
+            const date = new Date();
+            date.setDate(date.getDate() + days);
+            return date.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatPrice(price) {
+            return `$${price.toFixed(2)}`;
+        }
+
+        function calculateDiscount(price, originalPrice) {
+            if (!originalPrice) return null;
+            const discount = ((originalPrice - price) / originalPrice) * 100;
+            return Math.round(discount);
+        }
+
+        function getStockClass(stock) {
+            if (stock === 'In Stock') return 'stock-in';
+            if (stock === 'Low Stock') return 'stock-low';
+            return 'stock-out';
+        }
+
+        function getStars(rating) {
+            const fullStars = Math.floor(rating);
+            const emptyStars = 5 - fullStars;
+            return '★'.repeat(fullStars) + '☆'.repeat(emptyStars);
+        }
+
+        // Cart state
+        let cartCount = 0;
+
+        function updateCartBadge() {
+            document.getElementById('cartBadge').textContent = cartCount;
+        }
+
+        function handleAddToCartById(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            cartCount++;
+            updateCartBadge();
+            const deliveryDate = getDeliveryDate(product.deliveryDays);
+            alert(`${product.name} added to cart!\nPrice: ${formatPrice(product.price)}\nDelivery: ${deliveryDate}`);
+        }
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            products.forEach(product => {
+                const discount = calculateDiscount(product.price, product.originalPrice);
+                const stockClass = getStockClass(product.stock);
+                const deliveryDate = getDeliveryDate(product.deliveryDays);
+
+                const card = document.createElement('div');
+                card.className = `product-card ${product.featured ? 'featured' : ''}`;
+                card.setAttribute('data-product-id', product.id);
+
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        ${product.featured ? '<span class="featured-badge">⭐ Featured</span>' : ''}
+                        ${discount ? `<span class="discount-badge">-${discount}%</span>` : ''}
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/400x400/667eea/ffffff?text=${encodeURIComponent(product.name)}';">
+                        <div class="product-overlay">
+                            <button class="quick-view-btn" onclick="alert('Quick view: ${product.name}')">
+                                👁️ Quick View
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">📦 Delivery:</span>
+                                <span class="detail-value">${deliveryDate}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">📏 Size:</span>
+                                <span class="detail-value">${product.size}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">🎨 Color:</span>
+                                <span class="detail-value">${product.color}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">🧵 Material:</span>
+                                <span class="detail-value">${product.material}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-rating">
+                            <span class="stars">${getStars(product.rating)}</span>
+                            <span class="rating-value">${product.rating}</span>
+                            <span class="reviews-count">(${product.reviews})</span>
+                        </div>
+                        
+                        <div class="stock-status ${stockClass}">
+                            ${product.stock === 'In Stock' ? '✓' : product.stock === 'Low Stock' ? '⚠' : '✗'} ${product.stock}
+                        </div>
+                        
+                        <div class="product-footer">
+                            <div class="price-section">
+                                <span class="product-price">${formatPrice(product.price)}</span>
+                                ${product.originalPrice ? `<span class="original-price">${formatPrice(product.originalPrice)}</span>` : ''}
+                            </div>
+                            <button 
+                                class="add-to-cart-btn"
+                                onclick="handleAddToCartById(${product.id})"
+                                ${product.stock === 'Out of Stock' ? 'disabled' : ''}
+                            >
+                                <span>Add to Cart</span>
+                                <span class="cart-icon-btn">🛒</span>
+                            </button>
+                        </div>
+                        
+                        <div class="warranty-info">
+                            🛡️ ${product.warranty} Warranty Included
+                        </div>
+                    </div>
+                `;
+
+                // Add hover effect for overlay
+                const overlay = card.querySelector('.product-overlay');
+                card.addEventListener('mouseenter', () => {
+                    overlay.classList.add('visible');
+                });
+                card.addEventListener('mouseleave', () => {
+                    overlay.classList.remove('visible');
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>
